@@ -1,0 +1,49 @@
+LICENCIA DE USO ACADEMICO Y ESTUDIANTIL (MIT EDUCATIVA)
+UTN AED IDE - Pseudocodigo Algoritmos y Estructuras de Datos
+
+Copyright (c) 2024-2026 Gustavo Felix Fernandez Calvi
+UTN Facultad Regional Resistencia (FRRe)
+GitHub: https://github.com/gustavoffc
+LinkedIn: https://www.linkedin.com/in/fernandezcalvi
+
+--------------------------------------------------------------------------------
+1. PROPOSITO EDUCATIVO Y DE ESTUDIO
+--------------------------------------------------------------------------------
+Este software ha sido disenado y desarrollado por el alumno Gustavo Felix Fernandez Calvi
+como una contribucion academica comunitaria para facilitar el aprendizaje, la practica y
+la preparacion de parciales y examenes finales de la catedra de Algoritmos y Estructuras
+de Datos de la Universidad Tecnologica Nacional - Facultad Regional Resistencia (UTN FRRe).
+
+--------------------------------------------------------------------------------
+2. PROHIBICION ESTRICTA DE DISTRIBUCION PAGA O COMERCIAL
+--------------------------------------------------------------------------------
+Queda TERMINANTEMENTE PROHIBIDO:
+a) Vender, revender, cobrar por el acceso o lucrar de cualquier forma directa o
+   indirecta con este software, su codigo fuente o sus archivos compilados.
+b) Empaquetar este software dentro de cursos de pago, plataformas privadas con costo,
+   o servicios arancelados sin la autorizacion explicita y por escrito de su autor.
+Este software es y seguira siendo 100% LIBRE, GRATUITO Y ACCESIBLE para todos los estudiantes.
+
+--------------------------------------------------------------------------------
+3. FUENTE DE DESCARGA OFICIAL Y SEGURIDAD
+--------------------------------------------------------------------------------
+Para garantizar la integridad y seguridad de tu equipo frente a malware, virus o
+versiones modificadas con intenciones maliciosas, descarga siempre este software
+unicamente desde el repositorio oficial de GitHub del autor:
+https://github.com/gustavoffc
+
+--------------------------------------------------------------------------------
+4. DERECHOS DE AUTOR Y RECONOCIMIENTO (ATRIBUCION)
+--------------------------------------------------------------------------------
+Se concede permiso para utilizar, copiar, estudiar y modificar el codigo para fines
+academicos y no comerciales, siempre y cuando se mantenga el aviso de derechos de autor,
+el nombre del autor original (Gustavo Felix Fernandez Calvi) y los enlaces a sus perfiles
+en todas las copias o porciones sustanciales del software.
+
+--------------------------------------------------------------------------------
+5. EXENCION DE RESPONSABILIDAD INSTITUCIONAL
+--------------------------------------------------------------------------------
+Este es un proyecto estudiantil independiente y complementario. No constituye un software
+oficial emitido institucionalmente por la Universidad Tecnologica Nacional ni reemplaza
+los criterios de evaluacion dictados por los docentes de la catedra. El software se
+proporciona "tal cual", sin garantias de ningun tipo.

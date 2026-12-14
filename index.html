@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTN AED IDE - Pseudocodigo UTN FRRe</title>
+  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="icon" type="image/png" href="static/icons/favicon.png">
+</head>
+<body>
+
+  <!-- Barra de Navegacion Superior -->
+  <header class="navbar-top">
+    <div class="brand-section">
+      <img src="static/icons/favicon.png" class="brand-nav-logo" alt="UTN FRRe Logo">
+      <span class="brand-logo">UTN FRRe</span>
+      <span class="brand-subtitle">AED IDE</span>
+      <select class="select-examples" id="selectExamples" title="Cargar Ejemplos Didacticos">
+        <option value="contador_basico">1. Contador y Ciclos (c := c + 1)</option>
+        <option value="archivos_excel">2. Archivos Excel y Registros</option>
+        <option value="listas_insercion">3. Listas Enlazadas: Insercion (Heap 3 Col)</option>
+        <option value="listas_busqueda_borrado">4. Listas Enlazadas: Eliminacion (DISPONER)</option>
+        <option value="corte_de_control">5. Corte de Control (Parcial AED)</option>
+      </select>
+    </div>
+
+    <!-- Barra de Controles de Ejecucion -->
+    <div class="controls-section">
+      <button class="btn-control btn-run" id="btnRunDirect" title="Ejecutar todo el algoritmo instantaneamente a maxima velocidad (ideal para miles de filas)">
+        Ejecutar Directo
+      </button>
+      <button class="btn-control btn-step" id="btnStep" title="Ejecutar una sola linea (Paso a Paso)">
+        Paso a Paso
+      </button>
+      <button class="btn-control btn-autostep" id="btnAutoStep" title="Avanzar paso a paso de forma continua">
+        Auto-Paso
+      </button>
+      <button class="btn-control btn-pause" id="btnPause" disabled title="Pausar ejecucion continua">
+        Pausa
+      </button>
+      <button class="btn-control btn-stop" id="btnStop" disabled title="Detener y reiniciar ejecucion">
+        Detener
+      </button>
+
+      <div class="speed-control-group" title="Velocidad de avance en modo Auto-Paso">
+        <span>Velocidad:</span>
+        <input type="range" id="speedSlider" min="50" max="1500" step="50" value="400">
+      </div>
+    </div>
+
+    <!-- Herramientas y Utilidades -->
+    <div class="tools-section">
+      <input type="file" id="fileExcelInput" accept=".xlsx,.csv,.txt" style="display: none;">
+      <button class="btn-tool" id="btnLoadExcel" title="Cargar archivo Excel o CSV externo">
+        Abrir Excel
+      </button>
+      <button class="btn-tool" id="btnThemeToggle" title="Cambiar Tema">
+        Modo Claro
+      </button>
+      <button class="btn-tool" id="btnAbout" title="Acerca de, Creador y Terminos de Uso">
+        Creditos
+      </button>
+    </div>
+  </header>
+
+  <!-- Espacio de Trabajo Principal (Split View) -->
+  <main class="main-workspace">
+
+    <!-- Panel Izquierdo: Editor de Codigo -->
+    <section class="panel-editor">
+      <div class="editor-header-bar">
+        <span><strong>Editor de Pseudocodigo</strong> (Sintaxis UTN FRRe / Pascal)</span>
+        <div class="editor-status-indicator">
+          <span class="status-pill status-ready" id="statusPill">Listo</span>
+        </div>
+      </div>
+      <div id="editorContainer" style="flex: 1; display: flex; flex-direction: column;"></div>
+    </section>
+
+    <!-- Panel Derecho: Pestanas de Inspeccion y Salida -->
+    <section class="panel-inspection">
+      <!-- Navegacion de Pestanas -->
+      <nav class="tabs-nav-bar">
+        <button class="tab-nav-btn active" data-tab="tabTerminal">
+          Terminal y Variables
+        </button>
+        <button class="tab-nav-btn" data-tab="tabHeap">
+          Listas y Heap (3 Col)
+        </button>
+        <button class="tab-nav-btn" data-tab="tabFiles">
+          Archivos Excel y Registros
+        </button>
+        <button class="tab-nav-btn" data-tab="tabGuide">
+          Guia de Sintaxis
+        </button>
+      </nav>
+
+      <!-- Contenedor de Vistas de Pestanas -->
+      <div class="tab-content-container">
+
+        <!-- Pestana 1: Terminal y Variables -->
+        <div class="tab-pane active" id="tabTerminal">
+          <!-- Terminal Propia -->
+          <div class="terminal-card">
+            <div class="terminal-header">
+              <div class="terminal-title">
+                <span>Terminal de Salida (escribir / leer)</span>
+              </div>
+              <button class="btn-tool btn-sm" id="btnClearConsole" style="padding: 2px 8px; font-size: 11px;">
+                Limpiar
+              </button>
+            </div>
+            <div class="terminal-body" id="terminalBody">
+              <div class="terminal-line text-muted">UTN AED IDE Terminal lista. Presiona 'Ejecutar Directo' o 'Paso a Paso' para comenzar.</div>
+            </div>
+            <!-- Input interactivo para LEER(...) -->
+            <div class="terminal-input-prompt" id="terminalInputWrap">
+              <span id="inputPromptLabel" style="font-size: 12px; color: #38bdf8; font-weight: 600;">Ingrese valor:</span>
+              <input type="text" id="terminalInput" placeholder="Escriba un valor y presione Enter...">
+              <button class="btn-primary" id="btnSendInput" style="padding: 4px 10px; font-size: 12px;">Enviar</button>
+            </div>
+          </div>
+
+          <!-- Inspector de Variables (Ambiente) -->
+          <div class="variables-card">
+            <div class="card-title-bar">
+              <span>Inspector de Variables (Ambiente)</span>
+              <small class="text-muted">Actualizacion en tiempo real con resaltado</small>
+            </div>
+            <div class="variables-body" id="variablesContainer"></div>
+          </div>
+        </div>
+
+        <!-- Pestana 2: Simulacion de Heap / Listas Enlazadas -->
+        <div class="tab-pane" id="tabHeap">
+          <div id="heapContainer"></div>
+        </div>
+
+        <!-- Pestana 3: Archivos Excel y Registros -->
+        <div class="tab-pane" id="tabFiles">
+          <div id="filesContainer"></div>
+        </div>
+
+        <!-- Pestana 4: Guia de Sintaxis UTN FRRe -->
+        <div class="tab-pane" id="tabGuide">
+          <div class="heap-visual-section">
+            <div class="section-title-bar">
+              <h4>Resumen de Sintaxis y Palabras Reservadas (UTN FRRe)</h4>
+              <span class="subtext">El IDE acepta mayusculas y minusculas indistintamente. Sin 'begin', solo terminadores de bloque.</span>
+            </div>
+
+            <div class="table-responsive excel-grid-wrap mt-2" style="max-height: 480px;">
+              <table class="table-excel">
+                <thead>
+                  <tr>
+                    <th style="width: 180px;">Estructura</th>
+                    <th>Sintaxis en Pseudocodigo UTN</th>
+                    <th>Ejemplo Rapido</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Programa Principal</strong></td>
+                    <td><code>ACCION &lt;nombre&gt; ES<br>AMBIENTE<br>   ...<br>ALGORITMO<br>   ...<br>FIN_ACCION</code><br><small class="text-muted">(Tambien acepta PROCESO ... FIN_PROCESO)</small></td>
+                    <td><code>PROCESO Ejemplo ES<br>AMBIENTE<br>   c: ENTERO<br>ALGORITMO<br>   c := 1<br>FIN_PROCESO</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Condicional</strong></td>
+                    <td><code>SI &lt;cond&gt; ENTONCES<br>   ...<br>[SINO ...]<br>FIN_SI</code> (o <code>FINSI</code> / <code>FSI</code>)</td>
+                    <td><code>SI nota >= 6 ENTONCES<br>   ESCRIBIR("Aprobado")<br>SINO<br>   ESCRIBIR("Desaprobado")<br>FIN_SI</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ciclo MIENTRAS</strong></td>
+                    <td><code>MIENTRAS &lt;cond&gt; HACER<br>   ...<br>FIN_MIENTRAS</code> (o <code>FINMIENTRAS</code>)</td>
+                    <td><code>MIENTRAS c &lt; 10 HACER<br>   c := c + 1<br>FIN_MIENTRAS</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ciclo REPETIR</strong></td>
+                    <td><code>REPETIR<br>   ...<br>HASTA QUE &lt;cond&gt;</code></td>
+                    <td><code>REPETIR<br>   LEER(clave)<br>HASTA QUE clave = 123</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Ciclo PARA</strong></td>
+                    <td><code>PARA &lt;var&gt; := &lt;ini&gt; HASTA &lt;fin&gt; [PASO &lt;p&gt;] HACER<br>   ...<br>FIN_PARA</code></td>
+                    <td><code>PARA i := 1 HASTA 5 HACER<br>   ESCRIBIR(i)<br>FIN_PARA</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Registros</strong></td>
+                    <td><code>&lt;Nombre&gt; = REGISTRO<br>   campo1: Tipo<br>   campo2: Tipo<br>FIN_REGISTRO</code></td>
+                    <td><code>Reg = REGISTRO<br>   Nombre: CADENA<br>   Nota: ENTERO<br>FIN_REGISTRO</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Archivos Secuenciales</strong></td>
+                    <td>
+                      <code>ABRIR E/ (Arch)</code> (Lectura)<br>
+                      <code>ABRIR /S (Arch)</code> (Escritura)<br>
+                      <code>LEER(Arch, Reg)</code><br>
+                      <code>GRABAR(Arch, Reg)</code><br>
+                      <code>FDA(Arch)</code> (Fin de Archivo)<br>
+                      <code>CERRAR(Arch)</code>
+                    </td>
+                    <td><code>ABRIR E/ (Alumnos)<br>MIENTRAS NO FDA(Alumnos) HACER<br>   LEER(Alumnos, reg)<br>   ESCRIBIR(reg.Nombre)<br>FIN_MIENTRAS<br>CERRAR(Alumnos)</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Listas y Punteros (Heap)</strong></td>
+                    <td>
+                      <code>Prim, P: PUNTERO A NODO</code><br>
+                      <code>NUEVO(P)</code> (Aloca nodo en Heap)<br>
+                      <code>DISPONER(P)</code> (Libera nodo)<br>
+                      <code>P^.dato := valor</code><br>
+                      <code>P^.prox := Q</code><br>
+                      <code>NIL</code> (Puntero nulo / 0)
+                    </td>
+                    <td><code>NUEVO(P)<br>P^.dato := "Ana"<br>P^.prox := NIL<br>Prim := P</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Inicial: Creditos, Creador y Terminos de Uso -->
+  <div class="modal-overlay" id="welcomeModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Bienvenido a UTN AED IDE</h3>
+        <button class="btn-close-modal" id="btnCloseWelcome" title="Cerrar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Tarjeta Destacada de Creador con Imagen Oficial -->
+        <div class="creator-highlight-card">
+          <img src="static/icons/icon_square.png" class="creator-logo-img" alt="Logo UTN AED IDE">
+          <div style="flex: 1;">
+            <span class="creator-badge-tag">CREADOR Y DESARROLLADOR</span>
+            <h4 style="font-size: 17px; font-weight: 800; margin: 2px 0;">Gustavo Felix Fernandez Calvi</h4>
+            <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 4px;">
+              Alumno de la materia <em>Algoritmos y Estructuras de Datos</em><br>
+              <strong>Universidad Tecnologica Nacional - Facultad Regional Resistencia (UTN FRRe)</strong>
+            </p>
+            <div class="creator-links-list">
+              <a href="https://github.com/gustavoffc" target="_blank" rel="noopener noreferrer" class="creator-link-item">
+                GitHub: github.com/gustavoffc
+              </a>
+              <a href="https://www.linkedin.com/in/fernandezcalvi" target="_blank" rel="noopener noreferrer" class="creator-link-item">
+                LinkedIn: linkedin.com/in/fernandezcalvi
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <h4 style="font-size: 13.5px; margin-bottom: 6px;">Proposito del Proyecto</h4>
+        <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;">
+          Esta aplicacion fue desarrollada por Gustavo Felix Fernandez Calvi para brindar a los estudiantes de la UTN FRRe un entorno amigable, rapido y visual donde practicar pseudocodigo para los parciales y finales de la materia. Incluye ejecucion instantanea de miles de registros, simulacion del <strong>Heap de Listas en tabla Excel fija de 3 columnas</strong> y lectura/escritura de <strong>archivos Excel reales</strong>.
+        </p>
+
+        <!-- Aclaraciones Legales y de Proteccion -->
+        <div class="legal-notice">
+          <strong>Licencia y Terminos de Distribucion:</strong>
+          <ul style="margin-left: 18px; margin-top: 6px; font-size: 12px; line-height: 1.5;">
+            <li><strong>Uso 100% Gratuito y de Estudio:</strong> Este software es de libre uso academico. <u>Queda estrictamente prohibida su venta, cobro o distribucion comercial arancelada</u>.</li>
+            <li><strong>Descarga Oficial y Segura:</strong> Descarga siempre las actualizaciones unicamente desde el repositorio oficial de GitHub de Gustavo Felix Fernandez Calvi (<code>github.com/gustavoffc</code>) para garantizar que el codigo este libre de modificaciones no autorizadas.</li>
+            <li><strong>Proyecto Estudiantil Independiente:</strong> Es una herramienta de estudio desarrollada por un estudiante para sus companeros, sin vinculacion arancelaria con la universidad.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; color: var(--text-muted);">
+          <input type="checkbox" id="chkDontShowWelcome"> No volver a mostrar al iniciar
+        </label>
+        <button class="btn-primary" onclick="document.getElementById('btnCloseWelcome').click()">
+          Comenzar a Programar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="static/js/excel_helper.js"></script>
+  <script src="static/js/interpreter.js"></script>
+  <script src="static/js/examples.js"></script>
+  <script src="static/js/visualizers.js"></script>
+  <script src="static/js/editor.js"></script>
+  <script src="static/js/app.js"></script>
+</body>
+</html>
